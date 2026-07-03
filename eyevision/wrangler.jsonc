@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-eye-cure",
+  "compatibility_date": "2026-07-03",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Nitro (cloudflare-module preset) builds the worker entry here
+  "main": ".output/server/index.mjs",
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.mjs", "**/*.js"]
+    }
+  ],
+
+  // Static assets (images, css, js chunks) served by Cloudflare's asset binding
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".output/public"
+  }
+}
