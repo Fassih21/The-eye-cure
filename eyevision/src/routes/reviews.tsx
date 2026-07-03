@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import { CLINIC } from "@/lib/clinic";
 import { Star } from "lucide-react";
@@ -19,7 +20,20 @@ export const Route = createFileRoute("/reviews")({
   component: ReviewsPage,
 });
 
+const ELFSIGHT_WIDGET_CLASS = "elfsight-app-e575c0ce-d3d7-4169-af04-14ae1e705e3f";
+
 function ReviewsPage() {
+  useEffect(() => {
+    // Load the Elfsight platform script once, client-side only.
+    if (document.querySelector('script[src="https://elfsightcdn.com/platform.js"]')) {
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://elfsightcdn.com/platform.js";
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+
   return (
     <>
       <PageHero
@@ -36,21 +50,8 @@ function ReviewsPage() {
             <span className="text-sm text-muted-foreground">Rated by patients on Google</span>
           </div>
 
-          {/*
-            Elfsight widget placeholder.
-            Replace the data-elfsight-app-lazy value below with your actual widget ID,
-            then add the loader script:  <script src="https://elfsightcdn.com/platform.js" async></script>
-            (Add the loader in src/routes/__root.tsx head links, or paste directly here.)
-          */}
           <div className="bg-card border border-border/70 rounded-lg p-6 md:p-10 min-h-[400px]">
-            <div
-              className="elfsight-app-REPLACE_WITH_YOUR_WIDGET_ID"
-              data-elfsight-app-lazy
-            />
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              Reviews widget will load here. To activate, paste your Elfsight widget ID in{" "}
-              <code className="text-xs bg-muted px-1.5 py-0.5 rounded">src/routes/reviews.tsx</code>.
-            </p>
+            <div className={ELFSIGHT_WIDGET_CLASS} data-elfsight-app-lazy />
           </div>
 
           <div className="mt-10 text-center">
